@@ -728,6 +728,17 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	NumaFreeConstraintFastEvictionWaitCycle *int `json:"numaFreeConstraintFastEvictionWaitCycle,omitempty"`
 
+	// ReclaimedMemoryEvictionSafetyGateEnabled controls whether the safety gate may suppress reclaimed memory eviction.
+	// Gate decisions and metrics are produced regardless of this switch.
+	// +optional
+	ReclaimedMemoryEvictionSafetyGateEnabled *bool `json:"reclaimedMemoryEvictionSafetyGateEnabled,omitempty"`
+
+	// ReclaimedMemoryEvictionSafeZoneRatioThreshold is the maximum reclaimed memory usage ratio for suppressing reclaimed memory eviction in the safe zone.
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:Maximum=1
+	// +optional
+	ReclaimedMemoryEvictionSafeZoneRatioThreshold *float64 `json:"reclaimedMemoryEvictionSafeZoneRatioThreshold,omitempty"`
+
 	// NumaFreeBelowWatermarkTimesThreshold is the threshold for the rate of
 	// kswapd reclaiming rate
 	// +kubebuilder:validation:Minimum=0

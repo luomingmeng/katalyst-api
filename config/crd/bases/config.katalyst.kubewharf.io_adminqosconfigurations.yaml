@@ -517,6 +517,18 @@ spec:
                               NumaVictimMinimumUtilizationThreshold is the victim's minimum memory usage on a NUMA node, if a pod
                               uses less memory on a NUMA node than this threshold,it won't be evicted by this NUMA's memory pressure.
                             type: number
+                          reclaimedMemoryEvictionSafetyGateEnabled:
+                            description: ReclaimedMemoryEvictionSafetyGateEnabled controls
+                              whether the safety gate may suppress reclaimed memory eviction.
+                              Gate decisions and metrics are produced regardless of this switch.
+                            type: boolean
+                          reclaimedMemoryEvictionSafeZoneRatioThreshold:
+                            description: ReclaimedMemoryEvictionSafeZoneRatioThreshold is the maximum
+                              reclaimed memory usage ratio for suppressing reclaimed
+                              eviction in the safe zone.
+                            maximum: 1
+                            minimum: 0
+                            type: number
                           reclaimedGracePeriod:
                             description: ReclaimedGracePeriod is the grace period
                               of memory pressure reclaimed eviction

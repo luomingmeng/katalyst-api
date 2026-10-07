@@ -2276,6 +2276,16 @@ func (in *MemoryPressureEvictionConfig) DeepCopyInto(out *MemoryPressureEviction
 		*out = new(int)
 		**out = **in
 	}
+	if in.ReclaimedMemoryEvictionSafetyGateEnabled != nil {
+		in, out := &in.ReclaimedMemoryEvictionSafetyGateEnabled, &out.ReclaimedMemoryEvictionSafetyGateEnabled
+		*out = new(bool)
+		**out = **in
+	}
+	if in.ReclaimedMemoryEvictionSafeZoneRatioThreshold != nil {
+		in, out := &in.ReclaimedMemoryEvictionSafeZoneRatioThreshold, &out.ReclaimedMemoryEvictionSafeZoneRatioThreshold
+		*out = new(float64)
+		**out = **in
+	}
 	if in.SystemKswapdRateThreshold != nil {
 		in, out := &in.SystemKswapdRateThreshold, &out.SystemKswapdRateThreshold
 		*out = new(int)
