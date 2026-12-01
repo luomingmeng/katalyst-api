@@ -739,6 +739,30 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	ReclaimedMemoryEvictionSafeZoneRatioThreshold *float64 `json:"reclaimedMemoryEvictionSafeZoneRatioThreshold,omitempty"`
 
+	// NumaSafeAvailableEvictionGateEnabled controls whether the cross-NUMA safe available gate participates
+	// in reclaim eviction detection. The gate signature and metrics are produced regardless of this switch.
+	// +optional
+	NumaSafeAvailableEvictionGateEnabled *bool `json:"numaSafeAvailableEvictionGateEnabled,omitempty"`
+
+	// NumaSafeAvailableScaleFactor is the multiplier applied to the sum of low watermarks of all NUMA nodes.
+	// +kubebuilder:validation:Minimum=1
+	// +optional
+	NumaSafeAvailableScaleFactor *float64 `json:"numaSafeAvailableScaleFactor,omitempty"`
+
+	// NumaSafeAvailableConsecutiveTimes is the number of consecutive samples that must satisfy the gate
+	// before reclaim eviction is triggered.
+	// +kubebuilder:validation:Minimum=1
+	// +optional
+	NumaSafeAvailableConsecutiveTimes *int `json:"numaSafeAvailableConsecutiveTimes,omitempty"`
+
+	// NumaSafeAvailableFastSamplePeriod is the node metadata sampling period while any NUMA is under pressure.
+	// +optional
+	NumaSafeAvailableFastSamplePeriod *metav1.Duration `json:"numaSafeAvailableFastSamplePeriod,omitempty"`
+
+	// NumaSafeAvailableNormalSamplePeriod is the node metadata sampling period in steady state.
+	// +optional
+	NumaSafeAvailableNormalSamplePeriod *metav1.Duration `json:"numaSafeAvailableNormalSamplePeriod,omitempty"`
+
 	// NumaFreeBelowWatermarkTimesThreshold is the threshold for the rate of
 	// kswapd reclaiming rate
 	// +kubebuilder:validation:Minimum=0

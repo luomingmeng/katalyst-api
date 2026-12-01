@@ -512,6 +512,30 @@ spec:
                               extremely tight
                             minimum: 0
                             type: integer
+                          numaSafeAvailableConsecutiveTimes:
+                            description: |-
+                              NumaSafeAvailableConsecutiveTimes is the number of consecutive samples that must satisfy the gate
+                              before reclaim eviction is triggered.
+                            minimum: 1
+                            type: integer
+                          numaSafeAvailableEvictionGateEnabled:
+                            description: |-
+                              NumaSafeAvailableEvictionGateEnabled controls whether the cross-NUMA safe available gate participates
+                              in reclaim eviction detection. The gate signature and metrics are produced regardless of this switch.
+                            type: boolean
+                          numaSafeAvailableFastSamplePeriod:
+                            description: NumaSafeAvailableFastSamplePeriod is the node
+                              metadata sampling period while any NUMA is under pressure.
+                            type: string
+                          numaSafeAvailableNormalSamplePeriod:
+                            description: NumaSafeAvailableNormalSamplePeriod is the node
+                              metadata sampling period in steady state.
+                            type: string
+                          numaSafeAvailableScaleFactor:
+                            description: NumaSafeAvailableScaleFactor is the multiplier
+                              applied to the sum of low watermarks of all NUMA nodes.
+                            minimum: 1
+                            type: number
                           numaVictimMinimumUtilizationThreshold:
                             description: |-
                               NumaVictimMinimumUtilizationThreshold is the victim's minimum memory usage on a NUMA node, if a pod
