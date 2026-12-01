@@ -1042,6 +1042,20 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	EnableSystemLevelEviction *bool `json:"enableSystemLevelEviction,omitempty"`
 
+	// SystemEvictionPolicy is a boolean expression that selects the detectors
+	// required for system-level actionEviction, for example
+	// "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
+	// Supported operators are &&, || and parentheses; && binds tighter than ||.
+	// Sources that are disabled, unsupported on the platform or failing in the
+	// current cycle evaluate to false and never satisfy an && branch. "disabled"
+	// is a reserved operand that is always false and turns escalation off.
+	// When the field is omitted, only workload-mem-psi is required.
+	// +optional
+	// +kubebuilder:validation:MinLength=1
+	// +kubebuilder:validation:MaxLength=512
+	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-kswapd-steal|\s)+$`
+	SystemEvictionPolicy *string `json:"systemEvictionPolicy,omitempty"`
+
 	// NumaVictimMinimumUtilizationThreshold is the victim's minimum memory usage on a NUMA node, if a pod
 	// uses less memory on a NUMA node than this threshold,it won't be evicted by this NUMA's memory pressure.
 	// +optional

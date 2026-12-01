@@ -720,6 +720,20 @@ spec:
                               for the rate of rss
                             minimum: 0
                             type: number
+                          systemEvictionPolicy:
+                            description: |-
+                              SystemEvictionPolicy is a boolean expression that selects the detectors
+                              required for system-level actionEviction, for example
+                              "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
+                              Supported operators are &&, || and parentheses; && binds tighter than ||.
+                              Sources that are disabled, unsupported on the platform or failing in the
+                              current cycle evaluate to false and never satisfy an && branch. "disabled"
+                              is a reserved operand that is always false and turns escalation off.
+                              When the field is omitted, only workload-mem-psi is required.
+                            maxLength: 512
+                            minLength: 1
+                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-kswapd-steal|\s)+$
+                            type: string
                           systemEvictionRankingMetrics:
                             description: |-
                               SystemEvictionRankingMetrics is the metrics used to rank pods for eviction
