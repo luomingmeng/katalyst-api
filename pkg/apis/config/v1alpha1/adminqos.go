@@ -1072,16 +1072,38 @@ type MemoryPressureEvictionConfig struct {
 	// SystemEvictionPolicy is a boolean expression that selects the detectors
 	// required for system-level actionEviction, for example
 	// "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
+	// Supported sources are workload-mem-psi (second-stage pressure duration),
+	// system-watermark and system-kswapd-steal.
 	// Supported operators are &&, || and parentheses; && binds tighter than ||.
-	// Sources that are disabled, unsupported on the platform or failing in the
-	// current cycle evaluate to false and never satisfy an && branch. "disabled"
-	// is a reserved operand that is always false and turns escalation off.
-	// When the field is omitted, only workload-mem-psi is required.
+	// Sources without reliable samples or signals (including disabled or
+	// unsupported sources) evaluate to false and never satisfy an && branch.
+	// Reliable PSI roots remain usable when another root fails.
+	// "disabled" is a reserved operand that is always false and turns escalation off.
+	// When omitted, the startup policy is used, defaulting to workload-mem-psi.
+	// This policy controls full eviction only; SystemReclaimedEvictionPolicy
+	// separately controls reclaimed eviction. An explicit empty or invalid
+	// expression disables only this policy.
 	// +optional
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=512
-	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-kswapd-steal|\s)+$`
+	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|\s)+$`
 	SystemEvictionPolicy *string `json:"systemEvictionPolicy,omitempty"`
+
+	// SystemReclaimedEvictionPolicy is a boolean expression controlling
+	// system-level reclaimed eviction. Supported sources are workload-mem-psi
+	// (first-stage pressure duration), system-watermark and system-kswapd-steal
+	// (the same rate and duration thresholds as full eviction).
+	// Supported operators are &&, || and parentheses; && binds tighter than ||.
+	// "disabled" is always false. Sources without reliable samples or signals
+	// evaluate to false; reliable PSI roots remain usable when another root fails.
+	// When omitted, the startup policy is used, defaulting to
+	// "workload-mem-psi || system-watermark". An explicit empty or invalid
+	// expression disables only this policy, not SystemEvictionPolicy.
+	// +optional
+	// +kubebuilder:validation:MinLength=1
+	// +kubebuilder:validation:MaxLength=512
+	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|\s)+$`
+	SystemReclaimedEvictionPolicy *string `json:"systemReclaimedEvictionPolicy,omitempty"`
 
 	// NumaVictimMinimumUtilizationThreshold is the victim's minimum memory usage on a NUMA node, if a pod
 	// uses less memory on a NUMA node than this threshold,it won't be evicted by this NUMA's memory pressure.
