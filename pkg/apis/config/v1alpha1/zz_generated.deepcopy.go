@@ -2651,6 +2651,11 @@ func (in *MemoryPressureEvictionConfig) DeepCopyInto(out *MemoryPressureEviction
 		*out = new(string)
 		**out = **in
 	}
+	if in.SystemReclaimedEvictionPolicy != nil {
+		in, out := &in.SystemReclaimedEvictionPolicy, &out.SystemReclaimedEvictionPolicy
+		*out = new(string)
+		**out = **in
+	}
 	if in.NumaVictimMinimumUtilizationThreshold != nil {
 		in, out := &in.NumaVictimMinimumUtilizationThreshold, &out.NumaVictimMinimumUtilizationThreshold
 		*out = new(float64)
