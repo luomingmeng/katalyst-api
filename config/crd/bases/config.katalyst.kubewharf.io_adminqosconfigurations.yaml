@@ -726,7 +726,7 @@ spec:
                               required for system-level actionEviction, for example
                               "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
                               Supported sources are workload-mem-psi (second-stage pressure duration),
-                              system-watermark and system-kswapd-steal.
+                              system-watermark, system-kswapd-steal and kubelet-allocatable-memory.
                               Supported operators are &&, || and parentheses; && binds tighter than ||.
                               Sources without reliable samples or signals (including disabled or
                               unsupported sources) evaluate to false and never satisfy an && branch.
@@ -738,7 +738,7 @@ spec:
                               expression disables only this policy.
                             maxLength: 512
                             minLength: 1
-                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|\s)+$
+                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$
                             type: string
                           systemEvictionRankingMetrics:
                             description: |-
@@ -778,12 +778,30 @@ spec:
                               kswapd reclaiming rate
                             minimum: 0
                             type: integer
+                          systemKubeletMemoryHardThresholdOverride:
+                            description: |-
+                              SystemKubeletMemoryHardThresholdOverride overrides evictionHard["memory.available"].
+                              Nil follows kubelet. Positive quantities or percentages use kubelet parsing;
+                              literal 0% and 100% are ignored, while absolute zero is invalid.
+                            maxLength: 64
+                            minLength: 1
+                            type: string
+                          systemKubeletMemoryReserveOverride:
+                            anyOf:
+                            - type: integer
+                            - type: string
+                            description: |-
+                              SystemKubeletMemoryReserveOverride overrides the target systemReserved.memory budget
+                              used by kubelet-allocatable-memory, without changing actual cgroup limits.
+                              Nil follows kubelet systemReserved.memory; zero means no system reservation.
+                            pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
+                            x-kubernetes-int-or-string: true
                           systemReclaimedEvictionPolicy:
                             description: |-
                               SystemReclaimedEvictionPolicy is a boolean expression controlling
                               system-level reclaimed eviction. Supported sources are workload-mem-psi
-                              (first-stage pressure duration), system-watermark and system-kswapd-steal
-                              (the same rate and duration thresholds as full eviction).
+                              (first-stage pressure duration), system-watermark, system-kswapd-steal
+                              and kubelet-allocatable-memory (the same thresholds as full eviction).
                               Supported operators are &&, || and parentheses; && binds tighter than ||.
                               "disabled" is always false. Sources without reliable samples or signals
                               evaluate to false; reliable PSI roots remain usable when another root fails.
@@ -792,7 +810,7 @@ spec:
                               expression disables only this policy, not SystemEvictionPolicy.
                             maxLength: 512
                             minLength: 1
-                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|\s)+$
+                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$
                             type: string
                         type: object
                       networkEvictionConfig:

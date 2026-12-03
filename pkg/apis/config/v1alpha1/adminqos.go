@@ -1046,7 +1046,7 @@ type MemoryPressureEvictionConfig struct {
 	// required for system-level actionEviction, for example
 	// "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
 	// Supported sources are workload-mem-psi (second-stage pressure duration),
-	// system-watermark and system-kswapd-steal.
+	// system-watermark, system-kswapd-steal and kubelet-allocatable-memory.
 	// Supported operators are &&, || and parentheses; && binds tighter than ||.
 	// Sources without reliable samples or signals (including disabled or
 	// unsupported sources) evaluate to false and never satisfy an && branch.
@@ -1059,13 +1059,13 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=512
-	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|\s)+$`
+	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$`
 	SystemEvictionPolicy *string `json:"systemEvictionPolicy,omitempty"`
 
 	// SystemReclaimedEvictionPolicy is a boolean expression controlling
 	// system-level reclaimed eviction. Supported sources are workload-mem-psi
-	// (first-stage pressure duration), system-watermark and system-kswapd-steal
-	// (the same rate and duration thresholds as full eviction).
+	// (first-stage pressure duration), system-watermark, system-kswapd-steal
+	// and kubelet-allocatable-memory (the same thresholds as full eviction).
 	// Supported operators are &&, || and parentheses; && binds tighter than ||.
 	// "disabled" is always false. Sources without reliable samples or signals
 	// evaluate to false; reliable PSI roots remain usable when another root fails.
@@ -1075,8 +1075,22 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=512
-	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|\s)+$`
+	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$`
 	SystemReclaimedEvictionPolicy *string `json:"systemReclaimedEvictionPolicy,omitempty"`
+
+	// SystemKubeletMemoryReserveOverride overrides the target systemReserved.memory budget
+	// used by kubelet-allocatable-memory, without changing actual cgroup limits.
+	// Nil follows kubelet systemReserved.memory; zero means no system reservation.
+	// +optional
+	SystemKubeletMemoryReserveOverride *resource.Quantity `json:"systemKubeletMemoryReserveOverride,omitempty"`
+
+	// SystemKubeletMemoryHardThresholdOverride overrides evictionHard["memory.available"].
+	// Nil follows kubelet. Positive quantities or percentages use kubelet parsing;
+	// literal 0% and 100% are ignored, while absolute zero is invalid.
+	// +optional
+	// +kubebuilder:validation:MinLength=1
+	// +kubebuilder:validation:MaxLength=64
+	SystemKubeletMemoryHardThresholdOverride *string `json:"systemKubeletMemoryHardThresholdOverride,omitempty"`
 
 	// NumaVictimMinimumUtilizationThreshold is the victim's minimum memory usage on a NUMA node, if a pod
 	// uses less memory on a NUMA node than this threshold,it won't be evicted by this NUMA's memory pressure.

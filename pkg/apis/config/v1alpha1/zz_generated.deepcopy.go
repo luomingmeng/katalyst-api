@@ -2656,6 +2656,16 @@ func (in *MemoryPressureEvictionConfig) DeepCopyInto(out *MemoryPressureEviction
 		*out = new(string)
 		**out = **in
 	}
+	if in.SystemKubeletMemoryReserveOverride != nil {
+		in, out := &in.SystemKubeletMemoryReserveOverride, &out.SystemKubeletMemoryReserveOverride
+		x := (*in).DeepCopy()
+		*out = &x
+	}
+	if in.SystemKubeletMemoryHardThresholdOverride != nil {
+		in, out := &in.SystemKubeletMemoryHardThresholdOverride, &out.SystemKubeletMemoryHardThresholdOverride
+		*out = new(string)
+		**out = **in
+	}
 	if in.NumaVictimMinimumUtilizationThreshold != nil {
 		in, out := &in.NumaVictimMinimumUtilizationThreshold, &out.NumaVictimMinimumUtilizationThreshold
 		*out = new(float64)
