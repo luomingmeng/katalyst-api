@@ -1126,6 +1126,24 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	SystemKswapdRateExceedDurationThreshold *int `json:"systemKswapdRateExceedDurationThreshold,omitempty"`
 
+	// SystemWatermarkReclaimedReclaimableFactor weights inactive file and reclaimable
+	// slab memory for the reclaimed system-watermark signal. Nil follows startup configuration.
+	// The factor is within [0,1] and independent of the full factor.
+	// Zero uses free memory only; it does not disable the source.
+	// +optional
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:Maximum=1
+	SystemWatermarkReclaimedReclaimableFactor *float64 `json:"systemWatermarkReclaimedReclaimableFactor,omitempty"`
+
+	// SystemWatermarkFullReclaimableFactor weights inactive file and reclaimable
+	// slab memory for the full system-watermark signal. Nil follows startup configuration.
+	// The factor is within [0,1] and independent of the reclaimed factor.
+	// Zero uses free memory only; it does not disable the source.
+	// +optional
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:Maximum=1
+	SystemWatermarkFullReclaimableFactor *float64 `json:"systemWatermarkFullReclaimableFactor,omitempty"`
+
 	// SystemFreeMemoryThresholdMinimum is the system free memory threshold minimum.
 	// +optional
 	SystemFreeMemoryThresholdMinimum *resource.Quantity `json:"systemFreeMemoryThresholdMinimum,omitempty"`

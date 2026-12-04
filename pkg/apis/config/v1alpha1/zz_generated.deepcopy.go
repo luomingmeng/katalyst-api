@@ -2696,6 +2696,16 @@ func (in *MemoryPressureEvictionConfig) DeepCopyInto(out *MemoryPressureEviction
 		*out = new(int)
 		**out = **in
 	}
+	if in.SystemWatermarkReclaimedReclaimableFactor != nil {
+		in, out := &in.SystemWatermarkReclaimedReclaimableFactor, &out.SystemWatermarkReclaimedReclaimableFactor
+		*out = new(float64)
+		**out = **in
+	}
+	if in.SystemWatermarkFullReclaimableFactor != nil {
+		in, out := &in.SystemWatermarkFullReclaimableFactor, &out.SystemWatermarkFullReclaimableFactor
+		*out = new(float64)
+		**out = **in
+	}
 	if in.SystemFreeMemoryThresholdMinimum != nil {
 		in, out := &in.SystemFreeMemoryThresholdMinimum, &out.SystemFreeMemoryThresholdMinimum
 		x := (*in).DeepCopy()
