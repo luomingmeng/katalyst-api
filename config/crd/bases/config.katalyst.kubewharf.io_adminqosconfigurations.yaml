@@ -812,6 +812,24 @@ spec:
                             minLength: 1
                             pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$
                             type: string
+                          systemWatermarkFullReclaimableFactor:
+                            description: |-
+                              SystemWatermarkFullReclaimableFactor weights inactive file and reclaimable
+                              slab memory for the full system-watermark signal. Nil follows startup configuration.
+                              The factor is within [0,1] and independent of the reclaimed factor.
+                              Zero uses free memory only; it does not disable the source.
+                            maximum: 1
+                            minimum: 0
+                            type: number
+                          systemWatermarkReclaimedReclaimableFactor:
+                            description: |-
+                              SystemWatermarkReclaimedReclaimableFactor weights inactive file and reclaimable
+                              slab memory for the reclaimed system-watermark signal. Nil follows startup configuration.
+                              The factor is within [0,1] and independent of the full factor.
+                              Zero uses free memory only; it does not disable the source.
+                            maximum: 1
+                            minimum: 0
+                            type: number
                         type: object
                       networkEvictionConfig:
                         description: NetworkEvictionConfig is the config for network
