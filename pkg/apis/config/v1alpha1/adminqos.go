@@ -1073,7 +1073,8 @@ type MemoryPressureEvictionConfig struct {
 	// required for system-level actionEviction, for example
 	// "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
 	// Supported sources are workload-mem-psi (second-stage pressure duration),
-	// system-watermark, system-kswapd-steal and kubelet-allocatable-memory.
+	// system-watermark, system-kswapd-steal, kubelet-allocatable-memory and
+	// host-memory-psi (opt-in Full signal for sustained host stalls and low MemFree).
 	// Supported operators are &&, || and parentheses; && binds tighter than ||.
 	// Sources without reliable samples or signals (including disabled or
 	// unsupported sources) evaluate to false and never satisfy an && branch.
@@ -1086,7 +1087,7 @@ type MemoryPressureEvictionConfig struct {
 	// +optional
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:MaxLength=512
-	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$`
+	// +kubebuilder:validation:Pattern=`^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|host-memory-psi|\s)+$`
 	SystemEvictionPolicy *string `json:"systemEvictionPolicy,omitempty"`
 
 	// SystemReclaimedEvictionPolicy is a boolean expression controlling
@@ -1170,6 +1171,14 @@ type MemoryPressureEvictionConfig struct {
 	// +kubebuilder:validation:Minimum=0
 	// +kubebuilder:validation:Maximum=1
 	SystemWatermarkFullReclaimableFactor *float64 `json:"systemWatermarkFullReclaimableFactor,omitempty"`
+
+	// EnableSystemKubeletMemoryTrend applies bounded trend compensation to the Full kubelet Pod-domain signal. Defaults to false.
+	// +optional
+	EnableSystemKubeletMemoryTrend *bool `json:"enableSystemKubeletMemoryTrend,omitempty"`
+
+	// EnableSystemWatermarkTrend applies bounded trend compensation to the Full system-watermark signal. Defaults to false.
+	// +optional
+	EnableSystemWatermarkTrend *bool `json:"enableSystemWatermarkTrend,omitempty"`
 
 	// SystemFreeMemoryThresholdMinimum is the system free memory threshold minimum.
 	// +optional

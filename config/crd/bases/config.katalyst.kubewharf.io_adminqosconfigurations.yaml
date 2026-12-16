@@ -622,9 +622,19 @@ spec:
                               below ReclaimedMemoryUsageRatioThreshold. When omitted, the safe-zone gate is
                               not enforced and the previous eviction behavior is preserved.
                             type: boolean
+                          enableSystemKubeletMemoryTrend:
+                            description: EnableSystemKubeletMemoryTrend applies bounded
+                              trend compensation to the Full kubelet Pod-domain signal.
+                              Defaults to false.
+                            type: boolean
                           enableSystemLevelEviction:
                             description: EnableSystemLevelEviction is whether to enable
                               system-level eviction
+                            type: boolean
+                          enableSystemWatermarkTrend:
+                            description: EnableSystemWatermarkTrend applies bounded
+                              trend compensation to the Full system-watermark signal.
+                              Defaults to false.
                             type: boolean
                           evictNonReclaimedAnnotationSelector:
                             description: EvictNonReclaimedAnnotationSelector is a
@@ -726,7 +736,8 @@ spec:
                               required for system-level actionEviction, for example
                               "workload-mem-psi && system-kswapd-steal" or "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal".
                               Supported sources are workload-mem-psi (second-stage pressure duration),
-                              system-watermark, system-kswapd-steal and kubelet-allocatable-memory.
+                              system-watermark, system-kswapd-steal, kubelet-allocatable-memory and
+                              host-memory-psi (opt-in Full signal for sustained host stalls and low MemFree).
                               Supported operators are &&, || and parentheses; && binds tighter than ||.
                               Sources without reliable samples or signals (including disabled or
                               unsupported sources) evaluate to false and never satisfy an && branch.
@@ -738,7 +749,7 @@ spec:
                               expression disables only this policy.
                             maxLength: 512
                             minLength: 1
-                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|\s)+$
+                            pattern: ^(disabled|\(|\)|&&|\|\||workload-mem-psi|system-watermark|system-kswapd-steal|kubelet-allocatable-memory|host-memory-psi|\s)+$
                             type: string
                           systemEvictionRankingMetrics:
                             description: |-

@@ -73,6 +73,7 @@ func TestSystemEvictionPolicySchema(t *testing.T) {
 	// invalid one is only rejected by the agent-side parser.
 	require.Regexp(t, pattern, "disabled")
 	require.Regexp(t, pattern, "system-watermark")
+	require.Regexp(t, pattern, "system-watermark || host-memory-psi")
 	require.Regexp(t, pattern, "system-watermark && (workload-mem-psi || system-kswapd-steal)")
 	require.Regexp(t, pattern, "(workload-mem-psi && system-kswapd-steal) || system-kswapd-steal")
 }
@@ -119,7 +120,9 @@ func TestSystemReclaimedEvictionPolicySchema(t *testing.T) {
 		require.True(t, pattern.MatchString("disabled"))
 		require.False(t, pattern.MatchString("unknown"))
 		full := properties["systemEvictionPolicy"].(map[string]interface{})
-		require.Equal(t, field["pattern"], full["pattern"])
+		require.False(t, pattern.MatchString("host-memory-psi"))
+		require.Regexp(t, full["pattern"], "host-memory-psi")
+		require.NotContains(t, properties, "enableSystemWatermarkLowFree")
 		require.NotContains(t, full["description"], "independently trigger reclaimed")
 	}
 }

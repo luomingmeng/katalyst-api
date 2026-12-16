@@ -2737,6 +2737,16 @@ func (in *MemoryPressureEvictionConfig) DeepCopyInto(out *MemoryPressureEviction
 		*out = new(float64)
 		**out = **in
 	}
+	if in.EnableSystemKubeletMemoryTrend != nil {
+		in, out := &in.EnableSystemKubeletMemoryTrend, &out.EnableSystemKubeletMemoryTrend
+		*out = new(bool)
+		**out = **in
+	}
+	if in.EnableSystemWatermarkTrend != nil {
+		in, out := &in.EnableSystemWatermarkTrend, &out.EnableSystemWatermarkTrend
+		*out = new(bool)
+		**out = **in
+	}
 	if in.SystemWatermarkFullReclaimableFactor != nil {
 		in, out := &in.SystemWatermarkFullReclaimableFactor, &out.SystemWatermarkFullReclaimableFactor
 		*out = new(float64)
